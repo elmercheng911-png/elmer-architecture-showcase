@@ -1,6 +1,9 @@
 /* Portfolio data. All works are AI-generated concept visualizations. */
 window.PORTFOLIO = {
   films: [
+    { slug:"tri-pavilion", zh:"三角模組半透明展館", en:"Triangular Modular Translucent Pavilion", dur:90,
+      dzh:"公園廣場上以銀色鋼構空間網架與球形節點撐起的三角半透明板展館，內部透出暖光；90 秒從黃昏雨後倒映的廣場外觀開始，走近球形節點與三角拱門入口，穿過室內三角廊道、仰望折面天花，再從室內望向廣場，入夜後繞行發光的展館，最後以夜間空拍拉遠收尾，配原創溫暖極簡氛圍鋼琴、吉他與弦樂。",
+      den:"A pavilion of translucent triangular panels on a silver steel space frame with spherical nodes, set on a park plaza and glowing warmly from within; over 90 seconds it opens on the dusk exterior reflected in the rain-wet plaza, moves in to a spherical node and the triangular arched entrance, passes through the interior triangular corridor and tilts up to the folded ceiling, looks out from inside toward the plaza, circles the illuminated pavilion as night falls, and ends on a night aerial pullback, with an original warm minimal ambient score of piano, guitar and strings." },
     { slug:"concrete-glass-tower", zh:"清水模 × 玻璃帷幕交錯堆疊高樓", en:"Concrete-Glass Cantilevered Tower", dur:90,
       dzh:"清水模板模混凝土樓板與玻璃帷幕交錯懸挑堆疊的高樓，搭配高聳的垂直清水模鰭片；90 秒從黃昏的爆炸軸測組裝開始，繞行外觀、走進大廳、中庭與高樓 lounge、屋頂花園，最後以夜景空拍拉遠收尾，配原創極簡氛圍鋼琴與弦樂。",
       den:"A tower of offset, cantilevered board-formed concrete slabs stacked with glass curtain-wall boxes and tall vertical concrete fins; over 90 seconds it opens on an exploded-axonometric assembly at dusk, orbits the exterior, walks through the lobby, atrium, high-floor lounge and rooftop garden, and ends on a night aerial pullback, with an original minimal ambient piano-and-strings score." },
