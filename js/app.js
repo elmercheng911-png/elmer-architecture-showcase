@@ -3,7 +3,9 @@
   var lang = localStorage.getItem('lang') || ((navigator.language||'').toLowerCase().indexOf('zh')===0 ? 'zh' : 'en');
   var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   var MUTE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>';
+  var VIEW_BADGE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>—</span>';
   var all = D.films.concat(D.containers);
+  var views=[], siteVisits=null, sessionFlags=Object.create(null);
 
   function t(o){ return lang==='zh' ? o.zh : o.en; }
   function other(o){ return lang==='zh' ? o.en : o.zh; }
@@ -11,13 +13,56 @@
   function dur(s){ var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
   function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
+  function fetchCount(action, key){
+    var url='https://abacus.jasoncameron.dev/'+action+'/elmer-architecture-showcase/'+key.replace(/[^a-zA-Z0-9_.-]/g,'');
+    return Promise.resolve().then(function(){
+      return fetch(url,{cache:'no-store'});
+    }).then(function(response){
+      if(action==='get' && response.status===404) return {value:0};
+      return response.ok ? response.json() : null;
+    }).then(function(data){
+      var n=data==null ? null : data.value;
+      return Number.isSafeInteger(n) && n>=0 ? n : null;
+    }).catch(function(){ return null; });
+  }
+  function firstThisSession(key){
+    if(sessionFlags[key]) return false;
+    sessionFlags[key]=true;
+    try {
+      if(sessionStorage.getItem(key)!==null) return false;
+      sessionStorage.setItem(key,'1');
+    } catch(e){ /* Keep the page-local flag when storage is unavailable. */ }
+    return true;
+  }
+  function formatCount(n){ return n==null ? '—' : n.toLocaleString(lang==='zh'?'zh-TW':'en-US'); }
+  function renderViews(i){
+    var view=views[i], n=view.count;
+    var label=formatCount(n);
+    if(n!=null) label+=lang==='zh' ? ' 次觀看' : (n===1 ? ' view' : ' views');
+    view.label.textContent=label;
+    if(i===cur) playerViewLabel.textContent=label;
+  }
+  function loadViews(i, action){
+    var view=views[i], request=fetchCount(action,all[i].slug);
+    view.request=request;
+    request.then(function(n){
+      if(view.request!==request) return; // A play can supersede the initial read.
+      view.count=n;
+      renderViews(i);
+    });
+  }
+  function renderVisits(){
+    document.getElementById('visitCounter').textContent=(lang==='zh'?'全站瀏覽人次 ':'Site visits ')+formatCount(siteVisits);
+  }
+
   function card(p, idx){
     var b = el('button','card'); b.type='button';
     b.innerHTML = '<div class="thumb"><img loading="lazy" decoding="async" src="media/'+p.slug+'-poster.jpg" alt=""><span class="play"></span><span class="badges">'+
       (p.silent ? '<span class="badge mute" title="No sound">'+MUTE_SVG+'</span>' : '')+
-      '<span class="badge">'+dur(p.dur)+'</span></span></div><div class="meta"><h3></h3><p class="alt-name"></p><p class="d"></p></div>';
+      '<span class="badge">'+dur(p.dur)+'</span><span class="badge views">'+VIEW_BADGE+'</span></span></div><div class="meta"><h3></h3><p class="alt-name"></p><p class="d"></p></div>';
     b.querySelector('img').alt = p.zh + ' / ' + p.en;
     b.dataset.idx = idx;
+    views[idx]={label:b.querySelector('.views span')};
     if (canHover){
       var v;
       b.addEventListener('mouseenter', function(){
@@ -44,6 +89,7 @@
       b.querySelector('h3').textContent=t(p);
       b.querySelector('.alt-name').textContent=other(p);
       b.querySelector('.d').textContent=desc(p);
+      renderViews(+b.dataset.idx);
       b.setAttribute('aria-label', t(p));
     });
     var g=document.getElementById('gallery'); g.innerHTML='';
@@ -67,7 +113,7 @@
     document.querySelectorAll('[data-zh]').forEach(function(e){ e.textContent = e.dataset[lang]; });
     document.getElementById('langBtn').textContent = lang==='zh' ? 'EN' : '中文';
     document.title = lang==='zh' ? 'Elmer Cheng｜建築概念影像' : 'Elmer Cheng | Architectural Concept Films';
-    fillText(); heroCaption();
+    fillText(); heroCaption(); renderVisits();
     if(!player.hidden) setPlayerText();
     if(!lb.hidden) setLB();
   }
@@ -91,7 +137,10 @@
 
   /* player */
   var player=document.getElementById('player'), pv=document.getElementById('playerVideo'), cur=0, lastFocus=null;
-  function setPlayerText(){ var p=all[cur]; document.getElementById('playerTitle').textContent=t(p)+'　'+other(p); document.getElementById('playerDesc').textContent=desc(p); }
+  var playerViews=document.getElementById('playerViews');
+  playerViews.innerHTML=VIEW_BADGE;
+  var playerViewLabel=playerViews.querySelector('span');
+  function setPlayerText(){ var p=all[cur]; document.getElementById('playerTitle').textContent=t(p)+'　'+other(p); document.getElementById('playerDesc').textContent=desc(p); renderViews(cur); }
   function loadPlayer(){ var p=all[cur]; pv.poster='media/'+p.slug+'-poster.jpg'; pv.src='media/'+p.slug+'.mp4'; setPlayerText(); var pr=pv.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   function openPlayer(i){
     cur=i; lastFocus=document.activeElement; player.hidden=false; document.body.style.overflow='hidden'; hv.pause(); loadPlayer();
@@ -108,6 +157,9 @@
   document.getElementById('pClose').onclick=closePlayer;
   document.getElementById('pPrev').onclick=function(){step(-1);};
   document.getElementById('pNext').onclick=function(){step(1);};
+  pv.addEventListener('play', function(){
+    if(!player.hidden && firstThisSession('viewed:'+all[cur].slug)) loadViews(cur,'hit');
+  });
   pv.addEventListener('ended', function(){ step(1); });
 
   /* lightbox */
@@ -131,4 +183,8 @@
   });
 
   renderGrids(); applyLang();
+  all.forEach(function(p,i){ loadViews(i,'get'); });
+  fetchCount(firstThisSession('visited-site')?'hit':'get','site-visits').then(function(n){
+    siteVisits=n; renderVisits();
+  });
 })();

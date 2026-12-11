@@ -1,6 +1,9 @@
 /* Portfolio data. All works are AI-generated concept visualizations. */
 window.PORTFOLIO = {
   films: [
+    { slug:"poly-market-hall", zh:"多面體模組化活動賣場", en:"Modular Polyhedral Market Hall", dur:90,
+      dzh:"60 × 16 公尺的折板三角半透明 ETFE 外殼，鋼構空間網架配球形節點；兩層樓中庭與夾層咖啡，90 秒從黃昏走到入夜，配原創 Lo-fi 爵士吉他配樂。",
+      den:"A 60 × 16 m folded-triangle translucent ETFE shell on a steel space frame with spherical ball nodes; a two-storey atrium and mezzanine cafe, filmed over 90 seconds from dusk into night with an original lo-fi jazz-guitar score." },
     { slug:"geometry-street", zh:"幾何 × 建築 × 生活", en:"Geometry × Architecture × Living", dur:60,
       dzh:"夜間摺紙金屬立面街屋：一條街、八間店面，從整排街景走進咖啡、家居、書店與藝廊。",
       den:"A night street of origami-metal shopfronts: eight stores, from the full block view into the cafe, home store, bookshop and gallery." },
