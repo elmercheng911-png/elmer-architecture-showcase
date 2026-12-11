@@ -1,6 +1,9 @@
 /* Portfolio data. All works are AI-generated concept visualizations. */
 window.PORTFOLIO = {
   films: [
+    { slug:"concrete-glass-tower", zh:"清水模 × 玻璃帷幕交錯堆疊高樓", en:"Concrete-Glass Cantilevered Tower", dur:90,
+      dzh:"清水模板模混凝土樓板與玻璃帷幕交錯懸挑堆疊的高樓，搭配高聳的垂直清水模鰭片；90 秒從黃昏的爆炸軸測組裝開始，繞行外觀、走進大廳、中庭與高樓 lounge、屋頂花園，最後以夜景空拍拉遠收尾，配原創極簡氛圍鋼琴與弦樂。",
+      den:"A tower of offset, cantilevered board-formed concrete slabs stacked with glass curtain-wall boxes and tall vertical concrete fins; over 90 seconds it opens on an exploded-axonometric assembly at dusk, orbits the exterior, walks through the lobby, atrium, high-floor lounge and rooftop garden, and ends on a night aerial pullback, with an original minimal ambient piano-and-strings score." },
     { slug:"poly-market-hall", zh:"多面體模組化活動賣場", en:"Modular Polyhedral Market Hall", dur:90,
       dzh:"60 × 16 公尺的折板三角半透明 ETFE 外殼，鋼構空間網架配球形節點；兩層樓中庭與夾層咖啡，90 秒從黃昏走到入夜，配原創 Lo-fi 爵士吉他配樂。",
       den:"A 60 × 16 m folded-triangle translucent ETFE shell on a steel space frame with spherical ball nodes; a two-storey atrium and mezzanine cafe, filmed over 90 seconds from dusk into night with an original lo-fi jazz-guitar score." },
