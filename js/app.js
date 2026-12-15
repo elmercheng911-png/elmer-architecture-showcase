@@ -58,6 +58,7 @@
   function card(p, idx){
     var b = el('button','card'); b.type='button';
     b.innerHTML = '<div class="thumb"><img loading="lazy" decoding="async" src="media/'+p.slug+'-poster.jpg" alt=""><span class="play"></span><span class="badges">'+
+      (p.walk ? '<span class="badge walk">'+(lang==='zh'?'可步行':'Walkable')+'</span>' : '')+
       (p.silent ? '<span class="badge mute" title="No sound">'+MUTE_SVG+'</span>' : '')+
       '<span class="badge">'+dur(p.dur)+'</span><span class="badge views">'+VIEW_BADGE+'</span></span></div><div class="meta"><h3></h3><p class="alt-name"></p><p class="d"></p></div>';
     b.querySelector('img').alt = p.zh + ' / ' + p.en;
@@ -140,7 +141,12 @@
   var playerViews=document.getElementById('playerViews');
   playerViews.innerHTML=VIEW_BADGE;
   var playerViewLabel=playerViews.querySelector('span');
-  function setPlayerText(){ var p=all[cur]; document.getElementById('playerTitle').textContent=t(p)+'　'+other(p); document.getElementById('playerDesc').textContent=desc(p); renderViews(cur); }
+  function setPlayerText(){ var p=all[cur]; document.getElementById('playerTitle').textContent=t(p)+'　'+other(p); document.getElementById('playerDesc').textContent=desc(p); renderViews(cur); setPlayerLinks(); }
+  function setPlayerLinks(){
+    var p=all[cur], box=document.getElementById('playerLinks'); box.innerHTML='';
+    if(p.walk){ var a=el('a','xlink'); a.href=p.walk; a.target='_blank'; a.rel='noopener'; a.textContent=lang==='zh'?'走進去（第一人稱互動場景）':'Walk inside (first-person scene)'; box.appendChild(a); }
+    if(p.compare){ var c=el('a','xlink'); c.href=p.compare; c.target='_blank'; c.rel='noopener'; c.textContent=lang==='zh'?'v2 / v3 對照圖':'v2 / v3 comparison'; box.appendChild(c); }
+  }
   function loadPlayer(){ var p=all[cur]; pv.poster='media/'+p.slug+'-poster.jpg'; pv.src='media/'+p.slug+'.mp4'; setPlayerText(); var pr=pv.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   function openPlayer(i){
     cur=i; lastFocus=document.activeElement; player.hidden=false; document.body.style.overflow='hidden'; hv.pause(); loadPlayer();

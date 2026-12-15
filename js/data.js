@@ -1,6 +1,10 @@
 /* Portfolio data. All works are AI-generated concept visualizations. */
 window.PORTFOLIO = {
   films: [
+    { slug:"glass-tower-v3", zh:"清水模 × 玻璃帷幕塔樓　可步行版 v3", en:"Concrete-Glass Tower, Walkable Edition v3", dur:54,
+      walk:"tower/", compare:"media/glass-tower-v3-compare.jpg",
+      dzh:"10 × 10 公尺基地上、屋頂高 30.6 公尺的清水模與玻璃帷幕交錯堆疊塔樓。54 秒導覽影片之外，可直接在瀏覽器裡用 WASD 與滑鼠第一人稱走進去，從廣場、門廳、樓梯一路走到玻璃屋頂（實測 58 fps）。AI 概念視覺化，非施工圖，結構與法規尚未經專業技師審查；比起 v2，v3 把懸挑收進基地、樓層淨高提高，代價是塔身變細高、外觀較不像原展板。",
+      den:"A tower of board-formed concrete and glass curtain-wall boxes on a 10 × 10 m site, with the roof at 30.6 m. Besides the 54-second tour film, you can walk inside it in your browser in first person (WASD and mouse) from the plaza through the lobby and stair up to the glass roof, measured at 58 fps. An AI concept visualization, not construction drawings, and not reviewed by a structural engineer or code consultant. Compared with v2, v3 pulls all cantilevers inside the site and raises the storey clear heights, at the cost of a slimmer, taller tower that looks less like the original board." },
     { slug:"tri-pavilion", zh:"三角模組半透明展館", en:"Triangular Modular Translucent Pavilion", dur:90,
       dzh:"公園廣場上以銀色鋼構空間網架與球形節點撐起的三角半透明板展館，內部透出暖光；90 秒從黃昏雨後倒映的廣場外觀開始，走近球形節點與三角拱門入口，穿過室內三角廊道、仰望折面天花，再從室內望向廣場，入夜後繞行發光的展館，最後以夜間空拍拉遠收尾，配原創溫暖極簡氛圍鋼琴、吉他與弦樂。",
       den:"A pavilion of translucent triangular panels on a silver steel space frame with spherical nodes, set on a park plaza and glowing warmly from within; over 90 seconds it opens on the dusk exterior reflected in the rain-wet plaza, moves in to a spherical node and the triangular arched entrance, passes through the interior triangular corridor and tilts up to the folded ceiling, looks out from inside toward the plaza, circles the illuminated pavilion as night falls, and ends on a night aerial pullback, with an original warm minimal ambient score of piano, guitar and strings." },

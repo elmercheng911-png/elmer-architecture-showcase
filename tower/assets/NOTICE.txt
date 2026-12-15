@@ -1,0 +1,20 @@
+層光　·　Tower Afterlight
+
+本作沿用自製的《稜光市集》與其前身專案的程式及工具。建築、
+家具、格柵、燈具、植栽、遠景以程式生成。環境音以 Web Audio 合成。
+使用系統字型。沒有收錄展板、參考作品的畫面、程式或人物模型。
+
+Three.js 0.180.0
+Copyright © 2010-2025 three.js authors
+The MIT License is included in ../vendor/LICENSE
+
+The following source textures were resized, recoloured, packed into
+material channels or cropped for the sky and encoded in WebP.
+Poly Haven, CC0 1.0  https://polyhaven.com/license
+https://polyhaven.com/a/industrial_sunset_02_puresky
+https://polyhaven.com/a/rough_wood
+https://polyhaven.com/a/weathered_brown_planks
+https://polyhaven.com/a/plastered_wall_04
+https://polyhaven.com/a/rock_wall_06
+
+Concrete, paving, tile, steel, glass, noise and fabric maps are procedural.

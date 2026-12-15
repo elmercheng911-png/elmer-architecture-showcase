@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="清水模 × 玻璃帷幕。從雨後廣場走進十層交錯堆疊的塔樓，沿梯登上玻璃屋頂，看暮光轉入深夜。">
+<title>層光　·　Tower Afterlight　／　第三版</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="可自由走動的層光"></canvas>
+<canvas id="edr" hidden></canvas>
+<section id="loading">
+ <div class="loading-inner"><svg class="prism" viewBox="0 0 56 46" aria-hidden="true"><path d="M12 41V14h11V6H6v8h6m32 27V4l-5-2v39m-5 0V5l-5-2v38m-5 0V6m5 9h20v7H29M24 27H7v7h17m-9 7h34"/></svg><div class="title">層光</div><progress value="0" max="1"></progress>
+ <div class="loadrow"><small id="status">TOWER  /  AFTERLIGHT</small><small id="percent">0%</small></div></div>
+</section>
+<main id="intro" hidden>
+ <div class="identity">
+  <div class="lockup"><svg class="prism" viewBox="0 0 56 46" aria-hidden="true"><path d="M12 41V14h11V6H6v8h6m32 27V4l-5-2v39m-5 0V5l-5-2v38m-5 0V6m5 9h20v7H29M24 27H7v7h17m-9 7h34"/></svg><h1>層光<small>TOWER  /  AFTERLIGHT</small></h1></div>
+  <label class="place"><select aria-label="起點" id="place">
+   <option value="0">廣場　·　黃昏外觀</option>
+   <option value="1">1F　挑高門廳與接待</option>
+   <option value="2">3F　樓梯間</option>
+   <option value="3">5F　辦公室窗景</option>
+   <option value="4">6F　懸挑露台</option>
+   <option value="5">10F　休憩與展望</option>
+   <option value="6">10F　中庭天窗</option>
+   <option value="7">RF　玻璃屋頂下</option>
+   <option value="8">廣場　·　夜間外觀</option>
+  </select><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></label>
+ </div>
+ <button id="explore" class="primary"><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>開始探索</button>
+ <div class="keys"><span><b>WASD</b>行走</span><span><b>滑鼠</b>環視</span><span><b>Shift</b>快走</span><span><b>F</b>手電筒</span><span><b>T</b>暫停時光</span><span><b>Esc</b>暫停</span></div>
+ <button class="round" id="options" aria-label="設定"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+</main>
+<section id="hud" hidden>
+ <div id="watch"><span id="level"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16h20M6 20h12M5 15a7 7 0 0 1 14 0M12 2v3M2 7l2.3 2M22 7l-2.3 2"/></svg><time id="hour"></time><span id="rateBadge"></span></div>
+ <div id="hint" hidden></div>
+</section>
+<aside id="settings" hidden>
+ <header><h2>設定</h2><button class="round" aria-label="關閉" id="close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></header>
+ <div class="section">
+  <label>曝光<input id="exposure" type="range" min="-2" max="2" step=".05"><output></output></label>
+  <label>銳利度<input id="sharp" type="range" min="0" max="1.2" step=".02"><output></output></label>
+  <label>時間<input id="dusk" type="range" min="0" max="1" step=".001"><output></output></label>
+  <label>時間流速<select id="rate">
+   <option value="0">暫停</option><option value="1">1×　六分鐘一輪</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+  </select></label>
+  <label>畫質<select id="quality">
+   <option value="0">Performance</option><option value="1">Smooth</option><option value="2">Balanced</option><option value="3">Native</option><option value="4">Ultra</option>
+  </select></label>
+ </div>
+ <div class="toggles section">
+  <label>廣角鏡頭<input id="lens" type="checkbox"></label>
+  <label>身體晃動<input id="body" type="checkbox"></label>
+  <label>手電筒 <kbd>F</kbd><input id="flash" type="checkbox"></label>
+  <label>反彈光 <kbd>G</kbd><input id="bounced" type="checkbox"></label>
+  <label>體積光束<input id="shafts" type="checkbox"></label>
+  <label>玻璃與地面反射<input id="reflections" type="checkbox"></label>
+  <label>環境音<input id="sound" type="checkbox"></label>
+  <label>顯示提示 <kbd>H</kbd><input id="hints" type="checkbox"></label>
+  <label class="wide">HDR 輸出 <small id="hdrStatus"></small><input id="hdrMode" type="checkbox"></label>
+ </div>
+ <p class="help">Shift 快走　C 蹲下　方向鍵環視　Shift + F 全螢幕<br>T 暫停或繼續時光　[ 倒轉　] 快轉<br>從門廳右後方的樓梯可步行到屋頂。</p>
+ <div class="actions"><button id="save">儲存相片 <small>Save still</small></button><button id="restart">重選起點</button></div>
+ <button id="resume" class="primary">繼續探索</button>
+</aside>
+<script type="module" src="./src/main.js"></script>
+</body></html>

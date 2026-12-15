@@ -100,3 +100,8 @@ h2{font-size:clamp(26px,3.2vw,38px);margin:0 0 10px;line-height:1.25}
   .lb-btn.lb-prev,.lb-btn.lb-next{top:auto;bottom:calc(18px + env(safe-area-inset-bottom));transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.player-info p.extra-links{white-space:normal;display:flex;flex-wrap:wrap;gap:6px 16px}
+.player-info p.extra-links:empty{display:none}
+.xlink{color:var(--gold);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.badge.walk{color:var(--gold)}
